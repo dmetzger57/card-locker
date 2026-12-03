@@ -57,6 +57,7 @@ struct CardView: View {
             .accessibilityElement()
             .accessibilityLabel(card.title)
             .accessibilityHint(card.isVirtual ? "Virtual card" : "Card image")
+            .accessibilityIdentifier("card-\(shownSide.rawValue)")
     }
 
     /// The front, unless the card only has a back.

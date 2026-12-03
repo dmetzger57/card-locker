@@ -3,6 +3,8 @@
 An iPhone app, modeled on Wallet, that keeps pictures of your cards (credit, insurance, loyalty,
 membership, ID…) and text-only "virtual cards" behind a 6-digit PIN or Face ID, encrypted on the phone.
 
+**Demo video:** [docs/card-locker-demo.mp4](docs/card-locker-demo.mp4) (3 min 20 s, captioned).
+
 ## Features
 
 - **Unlock** with a 6-digit PIN or Face ID (Touch ID/Optic ID where that's what the device has).
@@ -75,6 +77,7 @@ make checks     # core self-checks
 make build      # compile for the Simulator
 make sim        # run in the Simulator (no Face ID or camera there; Photos/Files work)
 make demo       # Simulator with sample cards, PIN 123456 (Debug builds only)
+make demo-video # re-record docs/card-locker-demo.mp4 (see below)
 make devices    # list connected devices
 make install DEVICE=<identifier>   # build, install and open on your iPhone
 ```
@@ -83,3 +86,12 @@ Or open `CardLocker.xcodeproj` in Xcode, choose your iPhone as the run destinati
 Signing uses team `NLHV6235N5`. Pass a different one with `python3 make_xcodeproj.py --team <ID>`.
 With a free Personal Team, an installed build stops opening after 7 days. Reinstall it, and your
 cards stay because they live in the app's Documents folder.
+
+## Demo video
+
+`make demo-video` records `docs/card-locker-demo.mp4`. A UI test (`UITests/DemoTour.swift`) taps
+through the app in a dedicated "Card Locker Demo" Simulator while `simctl` records the screen, then
+`scripts/demo_video.sh` adds the captions the test logs. The cards are fictional, drawn by
+`scripts/demo_cards.swift`. The script turns on Face ID in that Simulator and approves every Face ID
+prompt. Requires `ffmpeg`. To redo only the captions and layout from the last recording, run
+`COMPOSE_ONLY=1 scripts/demo_video.sh`.

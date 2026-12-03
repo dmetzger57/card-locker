@@ -40,6 +40,9 @@ final class AppModel {
         let key = try await Task.detached { try vault.create(pin: pin, pepper: pepper) }.value
         try open(with: key)
         offerBiometrics = biometricsAvailable
+        #if DEBUG
+        seedDemoCardsIfRequested()
+        #endif
     }
 
     func unlock(pin: String) async throws {

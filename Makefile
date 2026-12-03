@@ -4,7 +4,7 @@ DEVICE ?=
 BUILD := /tmp/card-locker-build
 BUNDLE := com.dmetzger57.cardlocker
 
-.PHONY: check checks build project icon sim demo devices install
+.PHONY: check checks build project icon sim demo demo-video devices install
 
 check: checks build
 
@@ -42,3 +42,6 @@ install:             ## build, install and open on a connected iPhone: make inst
 	  -derivedDataPath $(BUILD) -allowProvisioningUpdates build -quiet
 	xcrun devicectl device install app --device $(DEVICE) $(BUILD)/Build/Products/Release-iphoneos/CardLocker.app
 	xcrun devicectl device process launch --device $(DEVICE) $(BUNDLE)
+
+demo-video:          ## record docs/card-locker-demo.mp4 (UI test tour in a dedicated Simulator, with captions)
+	scripts/demo_video.sh

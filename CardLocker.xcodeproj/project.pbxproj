@@ -10,14 +10,30 @@
 		5F4C0158DC37F7425F47E939 /* CardLockerCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC0F0516646E205EE4359123 /* CardLockerCore */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		DC81A1167233FC404FD46B40 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0E8A3AD980EC179856012B7E;
+			remoteInfo = CardLocker;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		7D1043473D55BFA90E8530D3 /* CardLocker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CardLocker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B58968AD397FA1A20599C9F3 /* CardLockerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CardLockerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3A2A88DEEFF3D1D23E496597 /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = App;
+			sourceTree = "<group>";
+		};
+		16678A1132D56F73C968CC5A /* UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -31,6 +47,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		05A219E03BBB2EF083AE1853 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -38,6 +61,7 @@
 			isa = PBXGroup;
 			children = (
 				3A2A88DEEFF3D1D23E496597 /* App */,
+				16678A1132D56F73C968CC5A /* UITests */,
 				FBDC4F23F93125BBEEAE800C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -46,6 +70,7 @@
 			isa = PBXGroup;
 			children = (
 				7D1043473D55BFA90E8530D3 /* CardLocker.app */,
+				B58968AD397FA1A20599C9F3 /* CardLockerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -76,6 +101,27 @@
 			productReference = 7D1043473D55BFA90E8530D3 /* CardLocker.app */;
 			productType = "com.apple.product-type.application";
 		};
+		0AD4B07A83E05DBD45B7FC37 /* CardLockerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 81DD63E46DC8925A36D990AA /* Build configuration list for PBXNativeTarget "CardLockerUITests" */;
+			buildPhases = (
+				163D39D31938BBA478C0E98C /* Sources */,
+				05A219E03BBB2EF083AE1853 /* Frameworks */,
+				5EB9CCB577FB52F9372C4A07 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A6BE8AAAF53B79FD2DBEC6E5 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				16678A1132D56F73C968CC5A /* UITests */,
+			);
+			name = CardLockerUITests;
+			productName = CardLockerUITests;
+			productReference = B58968AD397FA1A20599C9F3 /* CardLockerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -88,6 +134,10 @@
 				TargetAttributes = {
 					0E8A3AD980EC179856012B7E = {
 						CreatedOnToolsVersion = 16.0;
+					};
+					0AD4B07A83E05DBD45B7FC37 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 0E8A3AD980EC179856012B7E;
 					};
 				};
 			};
@@ -109,12 +159,20 @@
 			projectRoot = "";
 			targets = (
 				0E8A3AD980EC179856012B7E /* CardLocker */,
+				0AD4B07A83E05DBD45B7FC37 /* CardLockerUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		0189424A5A60FED329FA868E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5EB9CCB577FB52F9372C4A07 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -131,7 +189,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		163D39D31938BBA478C0E98C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A6BE8AAAF53B79FD2DBEC6E5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0E8A3AD980EC179856012B7E /* CardLocker */;
+			targetProxy = DC81A1167233FC404FD46B40 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		CEC25DBC9F463CC1CC34CC84 /* Debug */ = {
@@ -252,6 +325,42 @@
 			};
 			name = Release;
 		};
+		5BF4342F002FDF6155FF68A3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NLHV6235N5;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dmetzger57.cardlocker.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CardLocker;
+			};
+			name = Debug;
+		};
+		C32017054B4C5B2337B992F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NLHV6235N5;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dmetzger57.cardlocker.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CardLocker;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -269,6 +378,15 @@
 			buildConfigurations = (
 				1C66CCC1FDCC3FE0B50FFFE2 /* Debug */,
 				541B4F2596E8095215634D4F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		81DD63E46DC8925A36D990AA /* Build configuration list for PBXNativeTarget "CardLockerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BF4342F002FDF6155FF68A3 /* Debug */,
+				C32017054B4C5B2337B992F5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

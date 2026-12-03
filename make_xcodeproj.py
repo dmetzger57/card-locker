@@ -36,7 +36,10 @@ def main() -> None:
     I = {k: oid(k) for k in [
         "project", "target", "app", "appgroup", "maingroup", "products", "sources", "frameworks",
         "resources", "pkgref", "pkgdep", "pkgbuild", "projdebug", "projrelease", "tgtdebug",
-        "tgtrelease", "projlist", "tgtlist"]}
+        "tgtrelease", "projlist", "tgtlist",
+        # UI tests (they drive the demo video)
+        "uitarget", "uiproduct", "uigroup", "uisources", "uiframeworks", "uiresources", "uidep", "uiproxy",
+        "uidebug", "uirelease", "uilist"]}
 
     common = {
         "ALWAYS_SEARCH_USER_PATHS": "NO",
@@ -88,6 +91,21 @@ def main() -> None:
         "TARGETED_DEVICE_FAMILY": "1",
     }
 
+    uitests = {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": args.team,
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": args.bundle_id + ".uitests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SWIFT_EMIT_LOC_STRINGS": "NO",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1",
+        "TEST_TARGET_NAME": "CardLocker",
+    }
+
     pbx = f"""// !$*UTF8*$!
 {{
 	archiveVersion = 1;
@@ -100,14 +118,30 @@ def main() -> None:
 		{I['pkgbuild']} /* CardLockerCore in Frameworks */ = {{isa = PBXBuildFile; productRef = {I['pkgdep']} /* CardLockerCore */; }};
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		{I['uiproxy']} /* PBXContainerItemProxy */ = {{
+			isa = PBXContainerItemProxy;
+			containerPortal = {I['project']} /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = {I['target']};
+			remoteInfo = CardLocker;
+		}};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		{I['app']} /* CardLocker.app */ = {{isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CardLocker.app; sourceTree = BUILT_PRODUCTS_DIR; }};
+		{I['uiproduct']} /* CardLockerUITests.xctest */ = {{isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CardLockerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; }};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		{I['appgroup']} /* App */ = {{
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = App;
+			sourceTree = "<group>";
+		}};
+		{I['uigroup']} /* UITests */ = {{
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
 			sourceTree = "<group>";
 		}};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -121,6 +155,13 @@ def main() -> None:
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
+		{I['uiframeworks']} /* Frameworks */ = {{
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -128,6 +169,7 @@ def main() -> None:
 			isa = PBXGroup;
 			children = (
 				{I['appgroup']} /* App */,
+				{I['uigroup']} /* UITests */,
 				{I['products']} /* Products */,
 			);
 			sourceTree = "<group>";
@@ -136,6 +178,7 @@ def main() -> None:
 			isa = PBXGroup;
 			children = (
 				{I['app']} /* CardLocker.app */,
+				{I['uiproduct']} /* CardLockerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -166,6 +209,27 @@ def main() -> None:
 			productReference = {I['app']} /* CardLocker.app */;
 			productType = "com.apple.product-type.application";
 		}};
+		{I['uitarget']} /* CardLockerUITests */ = {{
+			isa = PBXNativeTarget;
+			buildConfigurationList = {I['uilist']} /* Build configuration list for PBXNativeTarget "CardLockerUITests" */;
+			buildPhases = (
+				{I['uisources']} /* Sources */,
+				{I['uiframeworks']} /* Frameworks */,
+				{I['uiresources']} /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				{I['uidep']} /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				{I['uigroup']} /* UITests */,
+			);
+			name = CardLockerUITests;
+			productName = CardLockerUITests;
+			productReference = {I['uiproduct']} /* CardLockerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		}};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -178,6 +242,10 @@ def main() -> None:
 				TargetAttributes = {{
 					{I['target']} = {{
 						CreatedOnToolsVersion = 16.0;
+					}};
+					{I['uitarget']} = {{
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = {I['target']};
 					}};
 				}};
 			}};
@@ -199,12 +267,20 @@ def main() -> None:
 			projectRoot = "";
 			targets = (
 				{I['target']} /* CardLocker */,
+				{I['uitarget']} /* CardLockerUITests */,
 			);
 		}};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		{I['resources']} /* Resources */ = {{
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
+		{I['uiresources']} /* Resources */ = {{
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -221,7 +297,22 @@ def main() -> None:
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
+		{I['uisources']} /* Sources */ = {{
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		{I['uidep']} /* PBXTargetDependency */ = {{
+			isa = PBXTargetDependency;
+			target = {I['target']} /* CardLocker */;
+			targetProxy = {I['uiproxy']} /* PBXContainerItemProxy */;
+		}};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		{I['projdebug']} /* Debug */ = {{
@@ -248,6 +339,18 @@ def main() -> None:
 {settings(target)}			}};
 			name = Release;
 		}};
+		{I['uidebug']} /* Debug */ = {{
+			isa = XCBuildConfiguration;
+			buildSettings = {{
+{settings(uitests)}			}};
+			name = Debug;
+		}};
+		{I['uirelease']} /* Release */ = {{
+			isa = XCBuildConfiguration;
+			buildSettings = {{
+{settings(uitests)}			}};
+			name = Release;
+		}};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -265,6 +368,15 @@ def main() -> None:
 			buildConfigurations = (
 				{I['tgtdebug']} /* Debug */,
 				{I['tgtrelease']} /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		}};
+		{I['uilist']} /* Build configuration list for PBXNativeTarget "CardLockerUITests" */ = {{
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				{I['uidebug']} /* Debug */,
+				{I['uirelease']} /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -296,6 +408,53 @@ def main() -> None:
     (ws / "contents.xcworkspacedata").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<Workspace\n   version = "1.0">\n'
         '   <FileRef\n      location = "self:">\n   </FileRef>\n</Workspace>\n')
+    schemes = out / "xcshareddata" / "xcschemes"
+    schemes.mkdir(parents=True, exist_ok=True)
+    app_ref = f'''<BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "{I['target']}"
+               BuildableName = "CardLocker.app"
+               BlueprintName = "CardLocker"
+               ReferencedContainer = "container:CardLocker.xcodeproj">
+            </BuildableReference>'''
+    (schemes / "CardLocker.xcscheme").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion = "1600" version = "1.7">
+   <BuildAction parallelizeBuildables = "YES" buildImplicitDependencies = "YES">
+      <BuildActionEntries>
+         <BuildActionEntry buildForTesting = "YES" buildForRunning = "YES" buildForProfiling = "YES" buildForArchiving = "YES" buildForAnalyzing = "YES">
+            {app_ref}
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES">
+      <Testables>
+         <TestableReference skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "{I['uitarget']}"
+               BuildableName = "CardLockerUITests.xctest"
+               BlueprintName = "CardLockerUITests"
+               ReferencedContainer = "container:CardLocker.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
+   </TestAction>
+   <LaunchAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle = "0" useCustomWorkingDirectory = "NO" ignoresPersistentStateOnLaunch = "NO" debugDocumentVersioning = "YES" debugServiceExtension = "internal" allowLocationSimulation = "YES">
+      <BuildableProductRunnable runnableDebuggingMode = "0">
+            {app_ref}
+      </BuildableProductRunnable>
+   </LaunchAction>
+   <ProfileAction buildConfiguration = "Release" shouldUseLaunchSchemeArgsEnv = "YES" savedToolIdentifier = "" useCustomWorkingDirectory = "NO" debugDocumentVersioning = "YES">
+      <BuildableProductRunnable runnableDebuggingMode = "0">
+            {app_ref}
+      </BuildableProductRunnable>
+   </ProfileAction>
+   <AnalyzeAction buildConfiguration = "Debug">
+   </AnalyzeAction>
+   <ArchiveAction buildConfiguration = "Release" revealArchiveInOrganizer = "YES">
+   </ArchiveAction>
+</Scheme>
+''')
     print(f"wrote {out}")
 
 
