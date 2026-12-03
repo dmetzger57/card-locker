@@ -1,0 +1,44 @@
+# Card Locker
+SIM ?= iPhone 18 Pro
+DEVICE ?=
+BUILD := /tmp/card-locker-build
+BUNDLE := com.dmetzger57.cardlocker
+
+.PHONY: check checks build project icon sim demo devices install
+
+check: checks build
+
+checks:              ## core self-checks (crypto, vault, store, keywords) on the Mac
+	cd CardLockerKit && swift run Checks
+
+build:               ## compile the app for the Simulator without signing
+	xcodebuild -project CardLocker.xcodeproj -scheme CardLocker -destination 'generic/platform=iOS Simulator' \
+	  -derivedDataPath $(BUILD) CODE_SIGNING_ALLOWED=NO build -quiet
+
+project:             ## regenerate CardLocker.xcodeproj after changing make_xcodeproj.py or VERSION
+	python3 make_xcodeproj.py
+
+icon:
+	swift scripts/make_icon.swift App/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+
+sim:                 ## build, install and open in the Simulator
+	xcrun simctl boot "$(SIM)" 2>/dev/null || true
+	open -a Simulator
+	xcodebuild -project CardLocker.xcodeproj -scheme CardLocker -destination 'platform=iOS Simulator,name=$(SIM)' \
+	  -derivedDataPath $(BUILD) build -quiet
+	xcrun simctl install "$(SIM)" $(BUILD)/Build/Products/Debug-iphonesimulator/CardLocker.app
+	xcrun simctl launch "$(SIM)" $(BUNDLE)
+
+demo: sim            ## Simulator with sample cards, PIN 123456 (Debug builds only)
+	xcrun simctl terminate "$(SIM)" $(BUNDLE) 2>/dev/null || true
+	xcrun simctl launch "$(SIM)" $(BUNDLE) -demo
+
+devices:
+	xcrun devicectl list devices
+
+install:             ## build, install and open on a connected iPhone: make install DEVICE=<id from make devices>
+	@test -n "$(DEVICE)" || (echo "Set DEVICE=<identifier> (see make devices)"; exit 1)
+	xcodebuild -project CardLocker.xcodeproj -scheme CardLocker -configuration Release -destination 'id=$(DEVICE)' \
+	  -derivedDataPath $(BUILD) -allowProvisioningUpdates build -quiet
+	xcrun devicectl device install app --device $(DEVICE) $(BUILD)/Build/Products/Release-iphoneos/CardLocker.app
+	xcrun devicectl device process launch --device $(DEVICE) $(BUNDLE)

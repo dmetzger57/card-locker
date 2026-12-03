@@ -1,0 +1,8 @@
+.DS_Store
+*.swp
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+CardLockerKit/.swiftpm/
