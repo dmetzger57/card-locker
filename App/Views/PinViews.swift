@@ -202,6 +202,9 @@ struct LockView: View {
                 Spacer(minLength: 0)
                 Button("Forgot PIN?") { confirmErase = true }
                     .font(.footnote)
+                Text("Version \(AppVersion.short)")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
             }
             .padding()
         }

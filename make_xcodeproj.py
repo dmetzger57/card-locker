@@ -65,7 +65,7 @@ def main() -> None:
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_STYLE": "Automatic",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
-        "CURRENT_PROJECT_VERSION": "1",
+        "CURRENT_PROJECT_VERSION": (HERE / "BUILD").read_text().strip(),
         "DEVELOPMENT_TEAM": args.team,
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
@@ -79,6 +79,7 @@ def main() -> None:
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait",
         "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks"],
+        # VERSION is the user-facing version (e.g. 0.1); BUILD increases with every version (make version)
         "MARKETING_VERSION": (HERE / "VERSION").read_text().strip(),
         "PRODUCT_BUNDLE_IDENTIFIER": args.bundle_id,
         "PRODUCT_NAME": "$(TARGET_NAME)",

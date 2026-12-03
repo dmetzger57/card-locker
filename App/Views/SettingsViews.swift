@@ -178,7 +178,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+                    LabeledContent("Version", value: AppVersion.full)
                 }
             }
             .navigationTitle("Settings")

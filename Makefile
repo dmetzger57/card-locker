@@ -4,9 +4,15 @@ DEVICE ?=
 BUILD := /tmp/card-locker-build
 BUNDLE := com.dmetzger57.cardlocker
 
-.PHONY: check checks build project icon sim demo demo-video devices install
+.PHONY: check checks check-version build project icon sim demo demo-video devices install version
 
-check: checks build
+check: check-version checks build
+
+check-version:       ## VERSION/BUILD match the Xcode project and CHANGELOG.md
+	scripts/check_version.sh
+
+version:             ## set the version and bump the build number: make version V=0.2
+	scripts/set_version.sh $(V)
 
 checks:              ## core self-checks (crypto, vault, store, keywords) on the Mac
 	cd CardLockerKit && swift run Checks

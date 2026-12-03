@@ -77,6 +77,7 @@ make checks     # core self-checks
 make build      # compile for the Simulator
 make sim        # run in the Simulator (no Face ID or camera there; Photos/Files work)
 make demo       # Simulator with sample cards, PIN 123456 (Debug builds only)
+make version V=0.2   # set the version (see Versioning)
 make demo-video # re-record docs/card-locker-demo.mp4 (see below)
 make devices    # list connected devices
 make install DEVICE=<identifier>   # build, install and open on your iPhone
@@ -86,6 +87,19 @@ Or open `CardLocker.xcodeproj` in Xcode, choose your iPhone as the run destinati
 Signing uses team `NLHV6235N5`. Pass a different one with `python3 make_xcodeproj.py --team <ID>`.
 With a free Personal Team, an installed build stops opening after 7 days. Reinstall it, and your
 cards stay because they live in the app's Documents folder.
+
+## Versioning
+
+The current version is in `VERSION` (e.g. `0.1`). `BUILD` holds the build number, which goes up by one
+with every version. Both are written into the Xcode project, and the app shows them in Settings
+(`0.1 (1)`) and on the lock screen.
+
+To release a new version:
+
+1. `make version V=0.2` sets `VERSION`, bumps `BUILD` and regenerates the Xcode project.
+2. Add a `## v0.2` section to `CHANGELOG.md`.
+3. Run `make check`. It also verifies that the project and the changelog match `VERSION`.
+4. Commit, then tag and push: `git tag -a v0.2 -m "Card Locker v0.2" && git push --follow-tags`.
 
 ## Demo video
 
