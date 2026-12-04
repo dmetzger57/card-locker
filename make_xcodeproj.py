@@ -64,12 +64,14 @@ def main() -> None:
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_STYLE": "Automatic",
-        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "© 2026 Dennis Metzger. MIT License.",
         "CURRENT_PROJECT_VERSION": (HERE / "BUILD").read_text().strip(),
         "DEVELOPMENT_TEAM": args.team,
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_CFBundleDisplayName": "Card Locker",
+        # Encryption is only Apple's own CryptoKit/CommonCrypto, used to protect the user's data on the
+        # device: exempt, so App Store Connect doesn't ask for export documentation (docs/APP_STORE.md).
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.finance",
         "INFOPLIST_KEY_NSCameraUsageDescription": "Card Locker uses the camera to scan the front and back of your cards.",

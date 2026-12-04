@@ -2,6 +2,14 @@
 
 Versions are `major.minor[.patch]`, set with `make version V=…` (see README › Versioning).
 
+## Unreleased
+
+- Settings › About Card Locker: version, MIT license, links to the source code and privacy policy.
+- MIT License (`LICENSE`).
+- App Store preparation: privacy manifest, copyright, `make archive`/`make upload`, and
+  `docs/APP_STORE.md` with the release checklist and listing text.
+- GitHub Pages site in `docs/` with the demo video, privacy policy and support page.
+
 ## v0.1 — 2026-12-03
 
 First version.

@@ -3,7 +3,22 @@
 An iPhone app, modeled on Wallet, that keeps pictures of your cards (credit, insurance, loyalty,
 membership, ID…) and text-only "virtual cards" behind a 6-digit PIN or Face ID, encrypted on the phone.
 
-**Demo video:** [docs/card-locker-demo.mp4](docs/card-locker-demo.mp4) (3 min 20 s, captioned).
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform: iOS 17+](https://img.shields.io/badge/iOS-17%2B-lightgrey.svg)
+![App Store: coming soon](https://img.shields.io/badge/App%20Store-coming%20soon-lightgrey.svg)
+
+## ▶ Demo video
+
+<p align="center">
+  <a href="https://dmetzger57.github.io/card-locker/">
+    <img src="docs/demo-poster.jpg" width="300" alt="Card Locker demo video: tap to play">
+  </a>
+</p>
+
+<p align="center">
+  <b><a href="https://dmetzger57.github.io/card-locker/">Watch the 3:20 captioned tour</a></b>
+  · <a href="docs/card-locker-demo.mp4">MP4 file</a>
+</p>
 
 ## Features
 
@@ -65,6 +80,8 @@ card-locker/
 | `CardLockerKit/Sources/CardLockerCore/` | Model (`Card`, `Library` keyword/filter rules), `Crypto`, `Vault` (PIN, lockout), `EncryptedStore` (files). No UI. |
 | `CardLockerKit/Sources/Checks/` | Self-checks of the core, run on the Mac (`make checks`). |
 | `App/` | SwiftUI app: `AppModel` (lock state), `CardStore` (unlocked library + image cache), `Keychain` (pepper, Face ID key), `Views/`. New files are picked up by Xcode automatically. |
+| `App/PrivacyInfo.xcprivacy` | Privacy manifest: no tracking, no data collected. |
+| `docs/` | Demo video, and the GitHub Pages site (video page, privacy policy, support). |
 | `make_xcodeproj.py` | Generates `CardLocker.xcodeproj` (team, bundle id, Info.plist keys, version from `VERSION`). |
 | `scripts/make_icon.swift` | Draws the app icon. |
 
@@ -79,6 +96,8 @@ make sim        # run in the Simulator (no Face ID or camera there; Photos/Files
 make demo       # Simulator with sample cards, PIN 123456 (Debug builds only)
 make version V=0.2   # set the version (see Versioning)
 make demo-video # re-record docs/card-locker-demo.mp4 (see below)
+make archive    # App Store archive into build/ (see docs/APP_STORE.md)
+make upload     # upload that archive to App Store Connect
 make devices    # list connected devices
 make install DEVICE=<identifier>   # build, install and open on your iPhone
 ```
@@ -87,6 +106,13 @@ Or open `CardLocker.xcodeproj` in Xcode, choose your iPhone as the run destinati
 Signing uses team `NLHV6235N5`. Pass a different one with `python3 make_xcodeproj.py --team <ID>`.
 With a free Personal Team, an installed build stops opening after 7 days. Reinstall it, and your
 cards stay because they live in the app's Documents folder.
+
+## App Store
+
+Card Locker is being prepared for the App Store; the Apple Developer Program membership is pending.
+The checklist, metadata, review notes and release steps are in [docs/APP_STORE.md](docs/APP_STORE.md).
+The privacy policy is at <https://dmetzger57.github.io/card-locker/privacy.html>: the app collects
+no data.
 
 ## Versioning
 
@@ -109,3 +135,9 @@ through the app in a dedicated "Card Locker Demo" Simulator while `simctl` recor
 `scripts/demo_cards.swift`. The script turns on Face ID in that Simulator and approves every Face ID
 prompt. Requires `ffmpeg`. To redo only the captions and layout from the last recording, run
 `COMPOSE_ONLY=1 scripts/demo_video.sh`.
+
+## License
+
+Card Locker is free, open-source software under the [MIT License](LICENSE). © 2026 Dennis Metzger.
+The app shows the license, and links to this repository and the privacy policy, under
+Settings › About Card Locker. `make check` verifies that the license in the app matches `LICENSE`.

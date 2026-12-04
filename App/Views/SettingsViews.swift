@@ -178,7 +178,15 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    LabeledContent("Version", value: AppVersion.full)
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        LabeledContent {
+                            Text(AppVersion.full)
+                        } label: {
+                            Label("About Card Locker", systemImage: "info.circle")
+                        }
+                    }
                 }
             }
             .navigationTitle("Settings")
