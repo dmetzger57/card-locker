@@ -96,7 +96,7 @@ make sim        # run in the Simulator (no Face ID or camera there; Photos/Files
 make demo       # Simulator with sample cards, PIN 123456 (Debug builds only)
 make version V=0.2   # set the version (see Versioning)
 make demo-video # re-record docs/card-locker-demo.mp4 (see below)
-make archive    # App Store archive into build/ (see docs/APP_STORE.md)
+make archive    # App Store archive into dist/ (see docs/APP_STORE.md)
 make upload     # upload that archive to App Store Connect
 make devices    # list connected devices
 make install DEVICE=<identifier>   # build, install and open on your iPhone

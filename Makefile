@@ -4,7 +4,8 @@ DEVICE ?=
 BUILD := /tmp/card-locker-build
 BUNDLE := com.dmetzger57.cardlocker
 
-ARCHIVE := build/CardLocker.xcarchive
+DIST := dist
+ARCHIVE := $(DIST)/CardLocker.xcarchive
 
 .PHONY: check checks check-version check-license archive upload build project icon sim demo demo-video devices install version
 
@@ -57,11 +58,11 @@ install:             ## build, install and open on a connected iPhone: make inst
 demo-video:          ## record docs/card-locker-demo.mp4 (UI test tour in a dedicated Simulator, with captions)
 	scripts/demo_video.sh
 
-archive: check       ## App Store archive (Release, signed with your paid team) into build/
+archive: check       ## App Store archive (Release, signed with your paid team) into dist/
 	xcodebuild -project CardLocker.xcodeproj -scheme CardLocker -configuration Release \
 	  -destination 'generic/platform=iOS' -archivePath $(ARCHIVE) -allowProvisioningUpdates archive -quiet
 	@echo "Archived $(ARCHIVE). Validate/upload it in Xcode › Organizer, or run make upload."
 
 upload:              ## upload the archive to App Store Connect (needs the app record to exist)
 	xcodebuild -exportArchive -archivePath $(ARCHIVE) -exportOptionsPlist ExportOptions.plist \
-	  -exportPath build/export -allowProvisioningUpdates
+	  -exportPath $(DIST)/export -allowProvisioningUpdates
