@@ -69,7 +69,7 @@ def main() -> None:
         "DEVELOPMENT_TEAM": args.team,
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Card Locker",
+        "INFOPLIST_KEY_CFBundleDisplayName": "cardInventory",
         # Encryption is only Apple's own CryptoKit/CommonCrypto, used to protect the user's data on the
         # device: exempt, so App Store Connect doesn't ask for export documentation (docs/APP_STORE.md).
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",

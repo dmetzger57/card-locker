@@ -261,7 +261,7 @@
 				DEVELOPMENT_TEAM = NLHV6235N5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Card Locker";
+				INFOPLIST_KEY_CFBundleDisplayName = cardInventory;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Card Locker uses the camera to scan the front and back of your cards.";
@@ -298,7 +298,7 @@
 				DEVELOPMENT_TEAM = NLHV6235N5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Card Locker";
+				INFOPLIST_KEY_CFBundleDisplayName = cardInventory;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Card Locker uses the camera to scan the front and back of your cards.";

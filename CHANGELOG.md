@@ -4,6 +4,7 @@ Versions are `major.minor[.patch]`, set with `make version V=…` (see README �
 
 ## Unreleased
 
+- The Home Screen name is now cardInventory, to match the App Store Connect record.
 - Settings › About Card Locker: version, MIT license, links to the source code and privacy policy.
 - MIT License (`LICENSE`).
 - App Store preparation: privacy manifest, copyright, `make archive`/`make upload`, and
