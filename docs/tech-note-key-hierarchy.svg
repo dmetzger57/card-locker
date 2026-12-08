@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Two ways to the master key, and only the master key opens the cards" font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8a8f98"/>
+    </marker>
+  </defs>
+  <text x="24" y="34" font-size="15" font-weight="600" fill="#1d2330">Two ways to the master key, and only the master key opens the cards</text>
+  <g fill="none" stroke="#8a8f98" stroke-width="1.25">
+    <path d="M136 108H156" marker-end="url(#arrow)"/>
+    <path d="M332 108H352" marker-end="url(#arrow)"/>
+    <path d="M548 108H568" marker-end="url(#arrow)"/>
+    <path d="M652 144V200" marker-end="url(#arrow)"/>
+    <path d="M136 236H156" marker-end="url(#arrow)"/>
+    <path d="M548 236H568" marker-end="url(#arrow)"/>
+    <path d="M652 272V320" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="none" stroke="#8a8f98" stroke-width="1.25">
+    <rect x="24" y="72" width="112" height="72" rx="8"/>
+    <rect x="156" y="72" width="176" height="72" rx="8"/>
+    <rect x="352" y="72" width="196" height="72" rx="8"/>
+    <rect x="568" y="72" width="168" height="72" rx="8"/>
+    <rect x="24" y="208" width="112" height="56" rx="8"/>
+    <rect x="156" y="200" width="392" height="72" rx="8"/>
+    <rect x="24" y="320" width="712" height="56" rx="8"/>
+  </g>
+  <rect x="568" y="200" width="168" height="72" rx="8" fill="#0a6fd6" fill-opacity="0.12" stroke="#0a6fd6" stroke-width="2"/>
+  <g font-size="11.5" fill="#5b6270">
+    <text x="662" y="176">unwraps</text>
+    <text x="662" y="300">encrypts</text>
+  </g>
+  <g text-anchor="middle" font-weight="600" fill="#1d2330">
+    <text x="80" y="96">Your PIN</text>
+    <text x="244" y="96">PBKDF2-HMAC-SHA256</text>
+    <text x="450" y="96">HKDF-SHA256</text>
+    <text x="652" y="96">Key-encryption key</text>
+    <text x="80" y="232">Face ID</text>
+    <text x="352" y="224">Keychain item master-key</text>
+    <text x="652" y="224">Master key</text>
+    <text x="380" y="344">AES-256-GCM, a random nonce on every write</text>
+  </g>
+  <g text-anchor="middle" font-size="11.5" fill="#1d2330">
+    <text x="652" y="240">256-bit random</text>
+    <text x="652" y="256">never stored in clear</text>
+  </g>
+  <g text-anchor="middle" font-size="11.5" fill="#5b6270">
+    <text x="80" y="112">6 digits</text>
+    <text x="80" y="128">never stored</text>
+    <text x="244" y="112">600,000 iterations</text>
+    <text x="244" y="128">16-byte random salt</text>
+    <text x="450" y="112">salt: 32-byte pepper</text>
+    <text x="450" y="128">info: card-locker kek v1</text>
+    <text x="652" y="112">AES-256-GCM unwrap</text>
+    <text x="652" y="128">of the vault.json key</text>
+    <text x="80" y="248">iOS match</text>
+    <text x="352" y="240">biometryCurrentSet · this device only</text>
+    <text x="352" y="256">verified with the vault's key check</text>
+    <text x="380" y="360">library.enc · images/*.enc · iOS Complete data protection</text>
+  </g>
+</svg>

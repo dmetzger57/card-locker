@@ -7,7 +7,7 @@ BUNDLE := com.dmetzger57.cardlocker
 DIST := dist
 ARCHIVE := $(DIST)/CardLocker.xcarchive
 
-.PHONY: check checks check-version check-license archive upload build project icon sim demo demo-video devices install version
+.PHONY: check checks check-version check-license archive upload build project icon sim demo demo-video devices install version user-guide tech-note
 
 check: check-version check-license checks build
 
@@ -54,6 +54,12 @@ install:             ## build, install and open on a connected iPhone: make inst
 	  -derivedDataPath $(BUILD) -allowProvisioningUpdates build -quiet
 	xcrun devicectl device install app --device $(DEVICE) $(BUILD)/Build/Products/Release-iphoneos/CardLocker.app
 	xcrun devicectl device process launch --device $(DEVICE) $(BUNDLE)
+
+user-guide:          ## build docs/USER_GUIDE.pdf from docs/USER_GUIDE.md (needs Google Chrome)
+	scripts/md_to_pdf.py docs/USER_GUIDE.md
+
+tech-note:           ## build docs/TECH_NOTE_SECURITY.pdf from its Markdown (needs Google Chrome)
+	scripts/md_to_pdf.py docs/TECH_NOTE_SECURITY.md
 
 demo-video:          ## record docs/card-locker-demo.mp4 (UI test tour in a dedicated Simulator, with captions)
 	scripts/demo_video.sh
