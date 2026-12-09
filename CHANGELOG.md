@@ -4,6 +4,7 @@ Versions are `major.minor[.patch]`, set with `make version V=…` (see README �
 
 ## Unreleased
 
+- Import from Files now accepts PDFs: each page becomes one side of the card (first page front, second page back). Password-protected PDFs aren't supported.
 - The Home Screen name is now cardInventory, to match the App Store Connect record.
 - Settings › About Card Locker: version, MIT license, links to the source code and privacy policy.
 - MIT License (`LICENSE`).

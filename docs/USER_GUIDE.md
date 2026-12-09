@@ -64,7 +64,7 @@ Tap **+** at the top right of the stack and choose a source:
 
 - **Scan with Camera.** The document camera finds the card's edges and straightens it. Scan the front, then the back, then tap *Save*.
 - **Choose from Photos.** Pick one or two pictures; the first becomes the front.
-- **Import from Files.** Pick one or two image files, front first.
+- **Import from Files.** Pick one or two image files, front first, or a PDF: its first page becomes the front and its second page, if any, the back.
 
 The card editor opens. Give the card a name (for example *Visa* or *Aetna*), add keywords, and optionally add notes. Each side can be replaced from the camera, Photos or Files, rotated, or removed. Tap *Save*.
 

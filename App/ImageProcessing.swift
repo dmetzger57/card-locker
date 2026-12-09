@@ -1,3 +1,4 @@
+import PDFKit
 import UIKit
 
 enum ImageProcessing {
@@ -31,6 +32,21 @@ enum ImageProcessing {
             cg.translateBy(x: target.width / 2, y: target.height / 2)
             cg.rotate(by: .pi / 2)
             image.draw(in: CGRect(x: -size.width / 2, y: -size.height / 2, width: size.width, height: size.height))
+        }
+    }
+
+    /// Renders the first `limit` pages of a PDF as images, one card side per page, with the
+    /// longest side at `maxDimension`. Returns nil for a file that isn't a PDF or is password-protected.
+    static func pdfPages(_ data: Data, limit: Int) -> [UIImage]? {
+        guard let document = PDFDocument(data: data), !document.isLocked else { return nil }
+        return (0..<min(limit, document.pageCount)).compactMap { index in
+            guard let page = document.page(at: index) else { return nil }
+            // bounds(for:) ignores the page's rotation; thumbnail(of:for:) applies it.
+            var size = page.bounds(for: .cropBox).size
+            if page.rotation % 180 != 0 { size = CGSize(width: size.height, height: size.width) }
+            let scale = maxDimension / max(size.width, size.height, 1)
+            let target = CGSize(width: (size.width * scale).rounded(), height: (size.height * scale).rounded())
+            return page.thumbnail(of: target, for: .cropBox)
         }
     }
 

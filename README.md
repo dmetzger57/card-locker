@@ -33,7 +33,7 @@ membership, ID…) and text-only "virtual cards" behind a 6-digit PIN or Face ID
   - **Scan with Camera**: the document camera finds the card's edges and straightens it.
     Scan the front, then the back, then tap Save.
   - **Choose from Photos**: pick one or two pictures, front first.
-  - **Import from Files**: one or two image files.
+  - **Import from Files**: one or two image files, or a PDF (each page is one side).
   - **New Virtual Card**.
   In the editor, each side can be replaced (camera/Photos/Files), rotated or removed.
 - **Keywords**: give a card any number of keywords. Add them in the card editor or under

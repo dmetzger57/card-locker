@@ -46,7 +46,7 @@ struct WalletView: View {
                         ContentUnavailableView {
                             Label("No Cards", systemImage: "wallet.pass")
                         } description: {
-                            Text("Tap + to scan a card with the camera, import pictures from Photos or Files, or add a virtual card.")
+                            Text("Tap + to scan a card with the camera, import pictures from Photos, images or PDFs from Files, or add a virtual card.")
                         }
                         .padding(.top, 60)
                     } else if filteredCards.isEmpty {

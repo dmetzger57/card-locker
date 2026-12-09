@@ -12,7 +12,7 @@ enum ImportSource: Hashable {
 
 extension View {
     /// Presents the camera, Photos or Files picker while `source` is set, and hands back up to
-    /// `maxCount` images (downscaled, orientation applied).
+    /// `maxCount` images (downscaled, orientation applied). Files may be images or PDFs (one side per page).
     func cardImporter(source: Binding<ImportSource?>, maxCount: Int, onImages: @escaping ([UIImage]) -> Void) -> some View {
         modifier(CardImporter(source: source, maxCount: maxCount, onImages: onImages))
     }
@@ -51,16 +51,27 @@ private struct CardImporter: ViewModifier {
                     if images.isEmpty { failure = "The selected photos couldn't be loaded." } else { deliver(images) }
                 }
             }
-            .fileImporter(isPresented: isPresenting(.files), allowedContentTypes: [.image],
+            .fileImporter(isPresented: isPresenting(.files), allowedContentTypes: [.image, .pdf],
                           allowsMultipleSelection: maxCount > 1) { result in
                 switch result {
                 case .success(let urls):
-                    let images = urls.compactMap { url -> UIImage? in
+                    // Each image file is one side; each page of a PDF is one side, in page order.
+                    var images: [UIImage] = []
+                    for url in urls where images.count < maxCount {
                         let scoped = url.startAccessingSecurityScopedResource()
                         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                        return (try? Data(contentsOf: url)).flatMap(UIImage.init(data:))
+                        guard let data = try? Data(contentsOf: url) else { continue }
+                        if UTType(filenameExtension: url.pathExtension)?.conforms(to: .pdf) == true {
+                            images += ImageProcessing.pdfPages(data, limit: maxCount - images.count) ?? []
+                        } else if let image = UIImage(data: data) {
+                            images.append(image)
+                        }
                     }
-                    if images.isEmpty { failure = "The selected files aren't images Card Locker can read." } else { deliver(images) }
+                    if images.isEmpty {
+                        failure = "The selected files aren't images or PDFs Card Locker can read. Password-protected PDFs aren't supported."
+                    } else {
+                        deliver(images)
+                    }
                 case .failure(let error):
                     failure = error.localizedDescription
                 }
