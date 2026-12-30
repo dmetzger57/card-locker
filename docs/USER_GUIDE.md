@@ -1,12 +1,12 @@
 # cardInventory User Guide
 
-Version 0.1 (TestFlight beta) · December 2026
+Version 1.0.0 (TestFlight beta) · December 2026
 
 cardInventory is an iPhone app that keeps pictures of your cards and any text you want to keep, in a Wallet-style stack, encrypted on the phone behind a 6-digit PIN or Face ID. It has no account, no server and no internet connection: your cards never leave the iPhone except inside your own device backups.
 
 Use it for the cards you carry (credit, insurance, loyalty, membership, ID) and for the ones you'd rather not carry. Its **virtual cards** hold text only, so anything you need to keep private and close at hand can be a card: Wi-Fi details, account numbers, a locker combination.
 
-This guide covers version 0.1, the early test release distributed through TestFlight. **cardInventory** is a working name and may change before release. Some screens still show the app's earlier name, *Card Locker*, such as Settings › About Card Locker.
+This guide covers version 1.0.0, a test release distributed through TestFlight. **cardInventory** is a working name and may change before release. Some screens still show the app's earlier name, *Card Locker*, such as Settings › About Card Locker.
 
 ## Installation
 
@@ -85,7 +85,8 @@ Tap keyword chips above the stack to show only matching cards. The filter menu n
 1. Tap a card in the stack to open it.
 2. Tap the card, or use *Front* and *Back*, to flip between sides.
 3. Tap **Show Full Screen** to show it on black with pinch zoom, for a cashier, a front desk or a barcode scanner.
-4. Tap *Edit* to change it, or *Delete Card* to remove it and its pictures from the phone.
+4. To copy text from the picture, such as a card number, open it full screen, then touch and hold the text to select it and tap **Copy Selected Text**. **Copy All Text** copies everything found on that side. Check copied numbers against the card: text recognition can misread a character.
+5. Tap *Edit* to change it, or *Delete Card* to remove it and its pictures from the phone.
 
 ## Virtual cards: keep any information as a card
 
@@ -103,7 +104,7 @@ An existing card can be switched between *Image Card* and *Virtual Card* with th
 
 ### Copy without leaving a trace
 
-Open a virtual card and tap **Copy** to put its text on the clipboard. The copy stays on this iPhone only, so it isn't shared with your other devices through Universal Clipboard, and iOS clears it after two minutes.
+Open a virtual card and tap **Copy** to put its text on the clipboard. The copy stays on this iPhone only, so it isn't shared with your other devices through Universal Clipboard, and iOS clears it after two minutes. Text copied from a card picture is treated the same way.
 
 ### Ideas
 

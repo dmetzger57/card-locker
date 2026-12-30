@@ -27,8 +27,11 @@ membership, ID…) and text-only "virtual cards" behind a 6-digit PIN or Face ID
 - **Card stack** like Wallet: each card shows its top strip, and you tap one to open it.
 - **Image cards** have a front, a back, or both. Tap the card (or use Front/Back) to flip it.
   **Show Full Screen** opens it on black with pinch zoom, for a cashier or a scanner.
+  There, touch and hold text on the picture to select and copy it, or tap **Copy All Text**
+  (Live Text, read on the device).
 - **Virtual cards** hold only multi-line text (membership numbers, Wi-Fi details…) on a colored face.
-  **Copy** puts the text on this device's clipboard only and clears it after two minutes.
+  **Copy** puts the text on this device's clipboard only and clears it after two minutes, as does
+  copying from a card picture.
 - **Add cards** with the + menu:
   - **Scan with Camera**: the document camera finds the card's edges and straightens it.
     Scan the front, then the back, then tap Save.

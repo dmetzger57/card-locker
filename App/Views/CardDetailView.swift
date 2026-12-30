@@ -1,6 +1,6 @@
 import CardLockerCore
 import SwiftUI
-import UniformTypeIdentifiers
+import VisionKit
 
 struct CardDetailView: View {
     let cardID: UUID
@@ -51,6 +51,11 @@ struct CardDetailView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
+                    if ImageAnalyzer.isSupported {
+                        Text("Open full screen to select and copy the text on the card.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 if !card.text.isEmpty {
@@ -122,10 +127,8 @@ struct CardDetailView: View {
         }
     }
 
-    /// Copies for this device only (no Handoff) and clears the clipboard after two minutes.
     private func copySecurely(_ text: String) {
-        UIPasteboard.general.setItems([[UTType.plainText.identifier: text]],
-                                      options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(120)])
+        SecureClipboard.copy(text)
         copied = true
         Task {
             try? await Task.sleep(for: .seconds(2))
@@ -134,31 +137,24 @@ struct CardDetailView: View {
     }
 }
 
-/// One side on black, pinch to zoom, for showing to a cashier or scanner.
+/// One side on black, for showing to a cashier or scanner: pinch to zoom, touch and hold text to select it.
 struct FullScreenImageView: View {
     let image: UIImage?
     let title: String
     @Environment(\.dismiss) private var dismiss
-    @State private var scale: CGFloat = 1
-    @GestureState private var pinch: CGFloat = 1
+    @State private var liveText = LiveTextState()
+    @State private var copied = false
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Color.black.ignoresSafeArea()
                 if let image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .scaleEffect(scale * pinch)
-                        .gesture(
-                            MagnifyGesture()
-                                .updating($pinch) { value, state, _ in state = value.magnification }
-                                .onEnded { value in scale = min(max(scale * value.magnification, 1), 5) }
-                        )
-                        .onTapGesture(count: 2) { withAnimation { scale = scale > 1 ? 1 : 2.5 } }
-                        .accessibilityLabel(title)
+                    LiveTextImageView(image: image, label: title, state: liveText)
                 }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if image != nil { copyBar }
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -168,5 +164,36 @@ struct FullScreenImageView: View {
             .toolbarBackground(.black, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
+    }
+
+    @ViewBuilder private var copyBar: some View {
+        VStack(spacing: 10) {
+            switch liveText.phase {
+            case .reading:
+                Text("Looking for text…")
+            case .noText:
+                Text("No text found on this side.")
+            case .unavailable:
+                EmptyView()
+            case .ready:
+                let selection = liveText.selectedText
+                Text("Touch and hold text to select it.")
+                Button(copied ? "Copied" : selection.isEmpty ? "Copy All Text" : "Copy Selected Text",
+                       systemImage: copied ? "checkmark" : "doc.on.doc") {
+                    SecureClipboard.copy(selection.isEmpty ? liveText.allText : selection)
+                    copied = true
+                    Task {
+                        try? await Task.sleep(for: .seconds(2))
+                        copied = false
+                    }
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+        .font(.subheadline)
+        .foregroundStyle(.white)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity)
+        .background(.black)
     }
 }

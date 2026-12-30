@@ -1,10 +1,10 @@
 # cardInventory Tech Note: Security and Privacy
 
-Version 0.1 (build 2) · December 2026
+Version 1.0.0 (build 4) · December 2026
 
-cardInventory 0.1 keeps every card, picture and keyword encrypted at rest with AES-256-GCM under a random 256-bit master key, and the app has no network code: no data leaves the iPhone except inside the user's own device backups. The master key is stored only in wrapped form, recoverable with the user's 6-digit PIN (PBKDF2-HMAC-SHA256, 600,000 iterations, then HKDF with a 32-byte device secret from the Keychain) or with Face ID through a biometry-bound Keychain item.
+cardInventory 1.0.0 keeps every card, picture and keyword encrypted at rest with AES-256-GCM under a random 256-bit master key, and the app has no network code: no data leaves the iPhone except inside the user's own device backups. The master key is stored only in wrapped form, recoverable with the user's 6-digit PIN (PBKDF2-HMAC-SHA256, 600,000 iterations, then HKDF with a 32-byte device secret from the Keychain) or with Face ID through a biometry-bound Keychain item.
 
-This note describes the design as implemented in version 0.1 (build 2), with parameters taken from the source code. It is written for testers, reviewers and anyone deciding whether to trust the app with sensitive cards. The app's earlier name, Card Locker, still appears in the code, file names and some screens.
+This note describes the design as implemented in version 1.0.0 (build 4), with parameters taken from the source code. It is written for testers, reviewers and anyone deciding whether to trust the app with sensitive cards. The app's earlier name, Card Locker, still appears in the code, file names and some screens.
 
 ## Threat model
 
@@ -93,7 +93,7 @@ The app holds the master key only between a successful unlock and the next time 
 
 **App switcher.** Whenever the app is not active, including when the app switcher or a system prompt is showing, a cover view replaces the cards, so the snapshot iOS takes shows no card content.
 
-**Clipboard.** *Copy* on a virtual card writes to the clipboard with the local-only option (no Universal Clipboard) and a 120-second expiration.
+**Clipboard.** *Copy* on a virtual card writes to the clipboard with the local-only option (no Universal Clipboard) and a 120-second expiration. Text copied from a card picture gets the same treatment. The picture's text is recognized on the device by Apple's VisionKit and is not stored. *Copy* in the iOS selection menu first makes an ordinary copy, which the app immediately replaces with a local-only, expiring one. Other items in that menu, such as *Look Up*, are iOS features that may send the selected text to Apple when tapped.
 
 ## Privacy
 
@@ -132,7 +132,7 @@ The pepper is deliberately not marked *this device only*, so that restoring an e
 
 ## Limitations
 
-These are known properties of version 0.1, not oversights hidden from users.
+These are known properties of version 1.0.0, not oversights hidden from users.
 
 - **A 6-digit PIN is short.** One million values is enough against guessing on the device, where lockouts apply, but offline protection rests on the pepper staying secret, not on PBKDF2 alone.
 - **Lockouts follow the device clock.** The lockout end time is compared with the phone's clock, so moving the clock forward shortens the wait. There is no wipe after a set number of failures.
