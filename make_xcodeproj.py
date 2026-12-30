@@ -69,13 +69,13 @@ def main() -> None:
         "DEVELOPMENT_TEAM": args.team,
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_KEY_CFBundleDisplayName": "cardInventory",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Cardlatch",
         # Encryption is only Apple's own CryptoKit/CommonCrypto, used to protect the user's data on the
         # device: exempt, so App Store Connect doesn't ask for export documentation (docs/APP_STORE.md).
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.finance",
-        "INFOPLIST_KEY_NSCameraUsageDescription": "Card Locker uses the camera to scan the front and back of your cards.",
-        "INFOPLIST_KEY_NSFaceIDUsageDescription": "Card Locker uses Face ID to unlock your cards instead of your PIN.",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Cardlatch uses the camera to scan the front and back of your cards.",
+        "INFOPLIST_KEY_NSFaceIDUsageDescription": "Cardlatch uses Face ID to unlock your cards instead of your PIN.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",

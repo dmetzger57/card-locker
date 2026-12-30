@@ -7,8 +7,9 @@ Versions are `major.minor[.patch]`, set with `make version V=…` (see README �
 - Select and copy the text on card pictures in *Show Full Screen* (touch and hold, or Copy All Text). Copies
   stay on this iPhone and clear after two minutes. Full screen can now also be panned while zoomed.
 - Import from Files now accepts PDFs: each page becomes one side of the card (first page front, second page back). Password-protected PDFs aren't supported.
-- The Home Screen name is now cardInventory, to match the App Store Connect record.
-- Settings › About Card Locker: version, MIT license, links to the source code and privacy policy.
+- The app is now called Cardlatch everywhere (build 5). It was Card Locker, then cardInventory on the Home Screen.
+  Existing cards and PINs are kept.
+- Settings › About Cardlatch: version, MIT license, links to the source code and privacy policy.
 - MIT License (`LICENSE`).
 - App Store preparation: privacy manifest, copyright, `make archive`/`make upload`, and
   `docs/APP_STORE.md` with the release checklist and listing text.

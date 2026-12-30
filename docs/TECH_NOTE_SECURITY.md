@@ -1,14 +1,14 @@
-# cardInventory Tech Note: Security and Privacy
+# Cardlatch Tech Note: Security and Privacy
 
-Version 1.0.0 (build 4) · December 2026
+Version 1.0.0 (build 5) · December 2026
 
-cardInventory 1.0.0 keeps every card, picture and keyword encrypted at rest with AES-256-GCM under a random 256-bit master key, and the app has no network code: no data leaves the iPhone except inside the user's own device backups. The master key is stored only in wrapped form, recoverable with the user's 6-digit PIN (PBKDF2-HMAC-SHA256, 600,000 iterations, then HKDF with a 32-byte device secret from the Keychain) or with Face ID through a biometry-bound Keychain item.
+Cardlatch 1.0.0 keeps every card, picture and keyword encrypted at rest with AES-256-GCM under a random 256-bit master key, and the app has no network code: no data leaves the iPhone except inside the user's own device backups. The master key is stored only in wrapped form, recoverable with the user's 6-digit PIN (PBKDF2-HMAC-SHA256, 600,000 iterations, then HKDF with a 32-byte device secret from the Keychain) or with Face ID through a biometry-bound Keychain item.
 
-This note describes the design as implemented in version 1.0.0 (build 4), with parameters taken from the source code. It is written for testers, reviewers and anyone deciding whether to trust the app with sensitive cards. The app's earlier name, Card Locker, still appears in the code, file names and some screens.
+This note describes the design as implemented in version 1.0.0 (build 5), with parameters taken from the source code. It is written for testers, reviewers and anyone deciding whether to trust the app with sensitive cards. Its earlier name, card-locker, remains in the source repository, the data folder and some internal identifiers, so that existing cards keep working.
 
 ## Threat model
 
-cardInventory is built to keep cards private from someone who gets hold of the phone, its files or a backup, and from casual exposure while the app is in use. It does not defend against someone who knows the PIN or controls the unlocked phone.
+Cardlatch is built to keep cards private from someone who gets hold of the phone, its files or a backup, and from casual exposure while the app is in use. It does not defend against someone who knows the PIN or controls the unlocked phone.
 
 | Threat | Protected | How, or why not |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ The app holds the master key only between a successful unlock and the next time 
 
 ## Privacy
 
-cardInventory collects nothing: there is no account, no analytics, no advertising and no networking code in the app, so card data has no path off the device other than the user's own backups.
+Cardlatch collects nothing: there is no account, no analytics, no advertising and no networking code in the app, so card data has no path off the device other than the user's own backups.
 
 - **No network use.** The source contains no networking APIs; the app works the same in Airplane Mode.
 - **Privacy manifest** (`PrivacyInfo.xcprivacy`): tracking off, no tracking domains, no collected data types. The one required-reason API is `UserDefaults`, declared with reason CA92.1 (the app's own setting).

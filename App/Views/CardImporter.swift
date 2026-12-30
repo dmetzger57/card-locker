@@ -68,7 +68,7 @@ private struct CardImporter: ViewModifier {
                         }
                     }
                     if images.isEmpty {
-                        failure = "The selected files aren't images or PDFs Card Locker can read. Password-protected PDFs aren't supported."
+                        failure = "The selected files aren't images or PDFs Cardlatch can read. Password-protected PDFs aren't supported."
                     } else {
                         deliver(images)
                     }

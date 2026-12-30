@@ -1,4 +1,4 @@
-# Card Locker
+# Cardlatch
 SIM ?= iPhone 18 Pro
 DEVICE ?=
 BUILD := /tmp/card-locker-build

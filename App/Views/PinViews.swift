@@ -116,7 +116,7 @@ struct LockHeader: View {
             Image(systemName: "lock.rectangle.stack.fill")
                 .font(.system(size: 46))
                 .foregroundStyle(.tint)
-            Text("Card Locker")
+            Text("Cardlatch")
                 .font(.largeTitle.bold())
         }
     }

@@ -26,12 +26,12 @@ public enum VaultError: Error, Equatable, LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .notSetUp: "Card Locker has not been set up."
-        case .alreadySetUp: "Card Locker is already set up."
+        case .notSetUp: "Cardlatch has not been set up."
+        case .alreadySetUp: "Cardlatch is already set up."
         case .invalidPin: "The PIN must be 6 digits."
         case .wrongPin: "Wrong PIN."
         case .lockedOut: "Too many wrong PINs."
-        case .missingDeviceKey: "This device's Card Locker key is missing from the Keychain, so the cards can't be decrypted."
+        case .missingDeviceKey: "This device's Cardlatch key is missing from the Keychain, so the cards can't be decrypted."
         }
     }
 }

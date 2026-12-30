@@ -12,7 +12,7 @@ struct AboutView: View {
                         .font(.system(size: 48))
                         .foregroundStyle(.tint)
                         .accessibilityHidden(true)
-                    Text("Card Locker")
+                    Text("Cardlatch")
                         .font(.title2.bold())
                     Text("Version \(AppVersion.full)")
                         .foregroundStyle(.secondary)
@@ -47,11 +47,11 @@ struct AboutView: View {
             } header: {
                 Text("License")
             } footer: {
-                Text("Card Locker is free, open-source software. \(AppInfo.copyright).")
+                Text("Cardlatch is free, open-source software. \(AppInfo.copyright).")
             }
 
             Section {
-                Text("Card Locker collects no data. Your cards never leave this iPhone except in your own device backups, and the app makes no network connections.")
+                Text("Cardlatch collects no data. Your cards never leave this iPhone except in your own device backups, and the app makes no network connections.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {

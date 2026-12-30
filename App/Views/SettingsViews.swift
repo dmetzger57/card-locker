@@ -184,7 +184,7 @@ struct SettingsView: View {
                         LabeledContent {
                             Text(AppVersion.full)
                         } label: {
-                            Label("About Card Locker", systemImage: "info.circle")
+                            Label("About Cardlatch", systemImage: "info.circle")
                         }
                     }
                 }

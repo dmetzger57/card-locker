@@ -61,7 +61,7 @@ final class DemoTour: XCTestCase {
         app.launch()
 
         // MARK: Setup
-        caption("cardInventory: your cards, locked behind a PIN or Face ID")
+        caption("Cardlatch: your cards, locked behind a PIN or Face ID")
         pause(3)
         caption("First launch: create a 6-digit PIN")
         pause(1)
@@ -259,7 +259,7 @@ final class DemoTour: XCTestCase {
         pause(2)
         typePin("123456")
         pause(2)
-        caption("cardInventory: everything encrypted, only on your iPhone")
+        caption("Cardlatch: everything encrypted, only on your iPhone")
         pause(4)
     }
 }

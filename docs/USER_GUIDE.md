@@ -1,27 +1,27 @@
-# cardInventory User Guide
+# Cardlatch User Guide
 
 Version 1.0.0 (TestFlight beta) · December 2026
 
-cardInventory is an iPhone app that keeps pictures of your cards and any text you want to keep, in a Wallet-style stack, encrypted on the phone behind a 6-digit PIN or Face ID. It has no account, no server and no internet connection: your cards never leave the iPhone except inside your own device backups.
+Cardlatch is an iPhone app that keeps pictures of your cards and any text you want to keep, in a Wallet-style stack, encrypted on the phone behind a 6-digit PIN or Face ID. It has no account, no server and no internet connection: your cards never leave the iPhone except inside your own device backups.
 
 Use it for the cards you carry (credit, insurance, loyalty, membership, ID) and for the ones you'd rather not carry. Its **virtual cards** hold text only, so anything you need to keep private and close at hand can be a card: Wi-Fi details, account numbers, a locker combination.
 
-This guide covers version 1.0.0, a test release distributed through TestFlight. **cardInventory** is a working name and may change before release. Some screens still show the app's earlier name, *Card Locker*, such as Settings › About Card Locker.
+This guide covers version 1.0.0, a test release distributed through TestFlight. Earlier test releases were called *Card Locker* and *cardInventory*; it is the same app, and updating keeps your cards.
 
 ## Installation
 
-During testing, cardInventory is installed through Apple's free **TestFlight** app, not the App Store. You need an iPhone running iOS 17 or later and an invitation from the developer.
+During testing, Cardlatch is installed through Apple's free **TestFlight** app, not the App Store. You need an iPhone running iOS 17 or later and an invitation from the developer.
 
-1. **Find your invitation.** Open the email from TestFlight inviting you to test cardInventory, on your iPhone. If you were sent a public link instead, tap the link. If you were added as a member of the developer's App Store Connect team, accept that invitation email first.
+1. **Find your invitation.** Open the email from TestFlight inviting you to test Cardlatch, on your iPhone. If you were sent a public link instead, tap the link. If you were added as a member of the developer's App Store Connect team, accept that invitation email first.
 2. **Install TestFlight** from the App Store and sign in with your usual Apple Account.
 3. **Accept and install.** Tap *View in TestFlight* in the email (or enter the redeem code it shows), then tap *Accept* and *Install*.
-4. **Open cardInventory** from your Home Screen. An orange dot beside its name marks it as a beta.
+4. **Open Cardlatch** from your Home Screen. An orange dot beside its name marks it as a beta.
 
 **Updates.** New test builds appear in TestFlight. Turn on *Automatic Updates* on the app's TestFlight page to install them as they arrive. Your cards stay on the phone across updates.
 
 **Expiry.** Each test build works for 90 days after it is uploaded. TestFlight shows the days remaining; install a newer build before it expires.
 
-**Removing the app.** Deleting cardInventory deletes its cards from the phone. They remain only in device backups made before you deleted it (see *Backups and new phones*).
+**Removing the app.** Deleting Cardlatch deletes its cards from the phone. They remain only in device backups made before you deleted it (see *Backups and new phones*).
 
 ## First launch and configuration
 
@@ -46,7 +46,7 @@ Tap the gear icon at the top left of the card stack to open Settings.
 | Keywords | Cards | Add, rename and delete keywords (see *Organize with keywords*). |
 | Reorder Cards | Cards | Drag cards into the order you want in the stack. |
 | Erase All Cards and PIN | | Deletes every card, picture and the PIN from this iPhone. Cannot be undone. |
-| About Card Locker | | Version and build number, the MIT license, links to the source code and privacy policy. |
+| About Cardlatch | | Version and build number, the MIT license, links to the source code and privacy policy. |
 
 The app locks itself every time it leaves the screen, so there is no auto-lock timer to set.
 
@@ -126,7 +126,7 @@ A virtual card has no barcode. For a loyalty card the cashier scans, add it as a
 
 Every card, picture and keyword is encrypted with AES-256-GCM on the iPhone, and only your PIN or your face can unlock the key. The app makes no network connections and collects no data; Apple's privacy label for it reads *Data Not Collected*.
 
-![How cardInventory unlocks your cards: the PIN path and the Face ID path both lead to the master key](user-guide-security.svg)
+![How Cardlatch unlocks your cards: the PIN path and the Face ID path both lead to the master key](user-guide-security.svg)
 
 Both paths end at the same master key; without your PIN or an enrolled face, the files on the phone stay sealed.
 
@@ -175,7 +175,7 @@ The app uses Apple's CryptoKit and CommonCrypto rather than its own cryptography
 | The keypad says to wait | Too many wrong PINs. Wait out the timer shown; each further wrong PIN makes the next wait longer, up to 1 hour. |
 | Face ID stopped working and the app asks for the PIN | A face was added or removed in iOS settings, which cancels Face ID unlock. Enter the PIN, then turn *Unlock with Face ID* back on in Settings. |
 | The app opens to the lock screen every time | Expected: it locks whenever it leaves the screen. |
-| Scan with Camera isn't offered or won't start | Allow camera access under iOS Settings › cardInventory › Camera. |
+| Scan with Camera isn't offered or won't start | Allow camera access under iOS Settings › Cardlatch › Camera. |
 | Pasted text disappeared | Copied card text is cleared after two minutes. Copy it again. |
 | The app won't open and TestFlight says it expired | The test build is past its 90 days. Install the newer build from TestFlight; your cards are kept. |
 | Cards missing after moving to a new iPhone | Restore from an encrypted backup (see *Backups and new phones*). Unencrypted backups can't carry the cards. |
@@ -183,7 +183,7 @@ The app uses Apple's CryptoKit and CommonCrypto rather than its own cryptography
 ### Feedback during testing
 
 - Take a screenshot in the app, tap its preview and choose *Share Beta Feedback*.
-- Or open TestFlight, choose cardInventory and tap *Send Beta Feedback*.
+- Or open TestFlight, choose Cardlatch and tap *Send Beta Feedback*.
 - Crash reports are sent through TestFlight if you allow them.
 
 ### Links

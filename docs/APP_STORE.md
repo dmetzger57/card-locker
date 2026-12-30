@@ -1,7 +1,7 @@
 # Releasing to the App Store
 
-Status: **waiting on Apple Developer Program membership.** Everything in the repo is ready; the
-steps under *Once the membership is active* are what's left.
+Status: **in TestFlight, not yet submitted to the App Store.** The name is saved in App Store
+Connect. Left to do: steps 4 to 8 under *Release steps*.
 
 ## Already done in the repo
 
@@ -23,15 +23,15 @@ is exempt, so `ITSAppUsesNonExemptEncryption` is `NO` and App Store Connect won'
 encryption for each build. If the app ever adds its own crypto library or network encryption,
 revisit this.
 
-## Once the membership is active
+## Release steps
 
 1. **Team ID.** If the paid team's ID isn't `NLHV6235N5`, run
    `python3 make_xcodeproj.py --team <ID>` and change `teamID` in `ExportOptions.plist`.
    The bundle ID is `com.dmetzger57.cardlocker`; register it under Certificates, Identifiers &
    Profiles (Xcode does this automatically with `-allowProvisioningUpdates`).
-2. **Version.** For the first public release, `make version V=1.0` and add a `## v1.0` section to
-   `CHANGELOG.md`.
-3. **App record.** In App Store Connect › Apps › +, create *Card Locker* with the bundle ID above,
+2. **Version.** The first public release is 1.0.0. For another build of it, run
+   `make version V=1.0.0` again: that only raises the build number.
+3. **App record.** In App Store Connect › Apps › +, the app is *Cardlatch: Private Card Vault*, with the bundle ID above,
    SKU `card-locker`, primary language English (U.S.).
 4. **Build.** `make archive`, then `make upload` (or Xcode › Organizer › Distribute App ›
    App Store Connect). The build appears in TestFlight after processing; test it on a device.
@@ -46,7 +46,7 @@ revisit this.
 
 ## App Store metadata
 
-- **Name:** Card Locker
+- **Name (30):** Cardlatch: Private Card Vault
 - **Subtitle (30):** Cards encrypted on your iPhone
 - **Category:** Finance (secondary: Utilities)
 - **Price:** Free
@@ -55,7 +55,7 @@ revisit this.
 - **Support URL:** https://dmetzger57.github.io/card-locker/
 - **Marketing URL:** https://dmetzger57.github.io/card-locker/
 - **Copyright:** 2026 Dennis Metzger
-- **Keywords (100):** wallet,cards,loyalty,insurance,membership,ID,scan,vault,secure,encrypted,PIN,Face ID
+- **Keywords (100):** wallet,loyalty,insurance,membership,ID,scan,secure,encrypted,PIN,Face ID,credit,holder,copy text
 
 **Promotional text (170):**
 Keep pictures of every card you carry — and the ones you don't — locked behind Face ID and
@@ -64,18 +64,19 @@ encrypted on your iPhone.
 **Description:**
 
 ```
-Card Locker keeps pictures of your cards — credit, insurance, loyalty, membership, ID — and
+Cardlatch keeps pictures of your cards — credit, insurance, loyalty, membership, ID — and
 text-only "virtual cards" in a Wallet-style stack, behind a 6-digit PIN or Face ID.
 
 ADD CARDS YOUR WAY
 • Scan the front and back with the document camera, which finds the edges and straightens the card
-• Choose pictures from Photos or Files
+• Choose pictures from Photos, or images and PDFs from Files
 • Make virtual cards for membership numbers, Wi-Fi details and anything else that's just text
 
 USE THEM
 • Tap a card to open it and flip between front and back
 • Show it full screen with zoom, for a cashier or a scanner
-• Copy a virtual card's text; the clipboard stays on this iPhone and clears after two minutes
+• Select and copy the text on a card picture, or copy a virtual card's text
+• Copied text stays on this iPhone's clipboard and clears after two minutes
 
 STAY ORGANIZED
 • Give cards keywords and filter the stack by any or all of them
@@ -85,17 +86,20 @@ PRIVATE BY DESIGN
 • Every card and picture is encrypted with AES-256-GCM on your iPhone
 • Your PIN is never stored; wrong PINs trigger escalating lockouts
 • The app locks whenever it leaves the screen and hides its content in the app switcher
-• No account, no servers, no analytics, no ads. Card Locker collects no data at all
+• No account, no servers, no analytics, no ads. Cardlatch collects no data at all
 
-Card Locker is free and open source under the MIT License:
+Cardlatch is free and open source under the MIT License:
 https://github.com/dmetzger57/card-locker
 ```
 
 **Notes for App Review:**
 
 ```
-Card Locker stores everything on the device and has no account or server. On first launch, create
+Cardlatch stores everything on the device and has no account or server. On first launch, create
 any 6-digit PIN (e.g. 123456). Add a card with + › Choose from Photos (or Scan with Camera on a
 device), or + › New Virtual Card for a text-only card. Settings (gear icon) has Face ID, Change PIN,
 Keywords, Reorder Cards, Erase, and About (license, source code and privacy policy links).
+
+The app stores pictures of cards for the user's own reference. They are encrypted on the device and
+never sent anywhere. The app does not make payments or connect to any bank or card issuer.
 ```

@@ -1,4 +1,4 @@
-# Card Locker
+# Cardlatch
 
 An iPhone app, modeled on Wallet, that keeps pictures of your cards (credit, insurance, loyalty,
 membership, ID…) and text-only "virtual cards" behind a 6-digit PIN or Face ID, encrypted on the phone.
@@ -11,7 +11,7 @@ membership, ID…) and text-only "virtual cards" behind a 6-digit PIN or Face ID
 
 <p align="center">
   <a href="https://dmetzger57.github.io/card-locker/">
-    <img src="docs/demo-poster.jpg" width="300" alt="Card Locker demo video: tap to play">
+    <img src="docs/demo-poster.jpg" width="300" alt="Cardlatch demo video: tap to play">
   </a>
 </p>
 
@@ -112,7 +112,7 @@ cards stay because they live in the app's Documents folder.
 
 ## App Store
 
-Card Locker is being prepared for the App Store; the Apple Developer Program membership is pending.
+Cardlatch is in TestFlight and being prepared for the App Store as *Cardlatch: Private Card Vault*.
 The checklist, metadata, review notes and release steps are in [docs/APP_STORE.md](docs/APP_STORE.md).
 The privacy policy is at <https://dmetzger57.github.io/card-locker/privacy.html>: the app collects
 no data.
@@ -128,7 +128,7 @@ To release a new version:
 1. `make version V=0.2` sets `VERSION`, bumps `BUILD` and regenerates the Xcode project.
 2. Add a `## v0.2` section to `CHANGELOG.md`.
 3. Run `make check`. It also verifies that the project and the changelog match `VERSION`.
-4. Commit, then tag and push: `git tag -a v0.2 -m "Card Locker v0.2" && git push --follow-tags`.
+4. Commit, then tag and push: `git tag -a v0.2 -m "Cardlatch v0.2" && git push --follow-tags`.
 
 ## Demo video
 
@@ -141,6 +141,6 @@ prompt. Requires `ffmpeg`. To redo only the captions and layout from the last re
 
 ## License
 
-Card Locker is free, open-source software under the [MIT License](LICENSE). © 2026 Dennis Metzger.
+Cardlatch is free, open-source software under the [MIT License](LICENSE). © 2026 Dennis Metzger.
 The app shows the license, and links to this repository and the privacy policy, under
-Settings › About Card Locker. `make check` verifies that the license in the app matches `LICENSE`.
+Settings › About Cardlatch. `make check` verifies that the license in the app matches `LICENSE`.
