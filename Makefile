@@ -70,5 +70,6 @@ archive: check       ## App Store archive (Release, signed with your paid team) 
 	@echo "Archived $(ARCHIVE). Validate/upload it in Xcode › Organizer, or run make upload."
 
 upload:              ## upload the archive to App Store Connect (needs the app record to exist)
-	xcodebuild -exportArchive -archivePath $(ARCHIVE) -exportOptionsPlist ExportOptions.plist \
+	@# system tools first: Xcode's packaging step fails ("Copy failed") with Homebrew's rsync
+	PATH="/usr/bin:/bin:/usr/sbin:/sbin:$$PATH" xcodebuild -exportArchive -archivePath $(ARCHIVE) -exportOptionsPlist ExportOptions.plist \
 	  -exportPath $(DIST)/export -allowProvisioningUpdates
