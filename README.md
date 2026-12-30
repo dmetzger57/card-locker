@@ -16,7 +16,7 @@ membership, ID…) and text-only "virtual cards" behind a 6-digit PIN or Face ID
 </p>
 
 <p align="center">
-  <b><a href="https://dmetzger57.github.io/card-locker/">Watch the 3:20 captioned tour</a></b>
+  <b><a href="https://dmetzger57.github.io/card-locker/">Watch the 3:28 captioned tour</a></b>
   · <a href="docs/card-locker-demo.mp4">MP4 file</a>
 </p>
 

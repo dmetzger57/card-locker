@@ -63,7 +63,8 @@ fi
 fi # COMPOSE_ONLY
 
 echo "• captions"
-# Sync captions to the video by the first frame of the white "Create a 6-digit PIN" screen.
+# Sync captions to the video by the moment the white PIN screen gives way to the cards and the
+# "Unlock with Face ID?" prompt, which is when the test logs its "Turn on Face ID" caption.
 # (The recorder's "Recording started" message reaches its log too late to serve as time zero.)
 ffmpeg -hide_banner -i "$WORK/raw.mov" -t 90 \
   -vf "fps=4,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=$WORK/yavg.txt" -f null - 2>/dev/null
@@ -75,20 +76,24 @@ for line in (work / "test.log").read_text().splitlines():
     m = re.search(r"CAPTION\|([\d.]+)\|(.*)$", line)
     if m and (not caps or caps[-1][1] != m.group(2)):
         caps.append((float(m.group(1)), m.group(2)))
-setup, t = None, None
+setup, prompt, t = None, None, None
 for line in (work / "yavg.txt").read_text().splitlines():
     if "pts_time" in line:
         t = float(line.split("pts_time:")[1])
-    elif "YAVG" in line and t is not None and t > 2 and float(line.split("=")[1]) > 215:
-        setup = t
-        break
+    elif "YAVG" in line and t is not None and t > 2:
+        luma = float(line.split("=")[1])
+        if setup is None and luma > 215:
+            setup = t
+        elif setup is not None and luma < 190:
+            prompt = t
+            break
 assert setup is not None, "setup screen not found in the recording"
+assert prompt is not None, "Face ID prompt not found in the recording"
+face_id = next(c for c, text in caps if text.startswith("Turn on Face ID"))
 raw_duration = float(subprocess.check_output(
     ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(work / "raw.mov")]))
-# The test logs its first caption when app.launch() returns, ~3.6 s after the app is on screen; this
-# keeps later captions within about a second of what they describe (measured on several events).
-first = setup - 3.6          # first caption, in recording time
-start = setup - 0.5          # open on the app, not the home screen or the test runner
+first = prompt - (face_id - caps[0][0])  # first caption, in recording time
+start = max(setup, first) - 0.5  # open on the app, not the home screen or its blank launch screen
 stop = raw_duration - 1.0
 (work / "captions.tsv").write_text("".join(f"{i}\t{t}\n" for i, (_, t) in enumerate(caps)))
 times = [c - caps[0][0] + first - start for c, _ in caps] + [stop - start]
